@@ -1,8 +1,10 @@
 from typing import List
 from collections import defaultdict
+
+
 class Solution:
     def minimumDistance(self, nums: List[int]) -> int:
-        INF = 10 ** 10
+        INF = 10**10
         N = len(nums)
 
         indices = defaultdict(list)

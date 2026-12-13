@@ -1,14 +1,14 @@
 # https://leetcode.com/problems/find-the-distance-value-between-two-arrays/description/
 # 1385. Find the Distance Value Between Two Arrays
 
-'''
+"""
 Given:
 int[] arr1, arr2
 int d
 
 Return the distance value between the two arrays.
 The distance value is defined as the number of elements arr1[i] such that
-there is not any element arr2[j] where 
+there is not any element arr2[j] where
 | arr1[i] - arr2[j] | <= d
 
 Constraints:
@@ -26,7 +26,8 @@ Examples:
 Approach:
 Iterate through each element in arr1 and check if the absolute diff between that and each element in arr2 > d.
 If true for all elements in arr2, increment the result counter.
-'''
+"""
+
 
 class Solution:
     def findTheDistanceValue(self, arr1: list[int], arr2: list[int], d: int) -> int:

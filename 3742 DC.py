@@ -1,4 +1,4 @@
-'''
+"""
 Constraints:
 
     1 <= m, n <= 200
@@ -12,11 +12,14 @@ Memory limit exceeded exceeds if you simply write for 200 * 200 * 1000
 Upon considering the problem, the max cost for given m, n is m + n (max = 400).
 So creating the DP cache for 200 * 200 * 400 is feasible and does not exceed memory limits.
 
-To further optimize for time, the iterations can be done over each row and column and create a 
+To further optimize for time, the iterations can be done over each row and column and create a
 defaultdict for each row in the grid that records the cost and the score for that row.
-'''
+"""
+
 from collections import defaultdict
 from typing import List
+
+
 class Solution:
     def maxPathScore(self, grid: List[List[int]], k: int) -> int:
         R, C = len(grid), len(grid[0])

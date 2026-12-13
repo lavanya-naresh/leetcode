@@ -1,8 +1,8 @@
 # https://leetcode.com/problems/valid-number/description/
 
-'''
+"""
 GIVEN:
-String s 
+String s
 
 RETURN:
 True if s is a valid number, otherwise return False.
@@ -23,7 +23,8 @@ A decimal number is defined with an optional sign '-' or '+' followed by one of 
 
 An exponent is defined with an exponent notation 'e' or 'E' followed by an integer number.
 The digits are defined as one or more digits.
-'''
+"""
+
 
 class Solution:
     def isNumber(self, s: str) -> bool:

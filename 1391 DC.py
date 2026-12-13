@@ -14,7 +14,10 @@ Return true if there is a valid path in the grid or false otherwise.
 
 Approach: DFS
 """
+
 from typing import List
+
+
 class Solution:
     def hasValidPath(self, grid: List[List[int]]) -> bool:
         m, n = len(grid), len(grid[0])
@@ -27,32 +30,51 @@ class Solution:
             visited[row][col] = True
             for dx, dy in directions:
                 new_row, new_col = row + dx, col + dy
-                if new_row < 0 or new_row == m or new_col < 0 or new_col == n or visited[new_row][new_col]:
+                if (
+                    new_row < 0
+                    or new_row == m
+                    or new_col < 0
+                    or new_col == n
+                    or visited[new_row][new_col]
+                ):
                     continue
                 value = grid[row][col]
                 if value == 1:
-                    if ((new_col == col - 1 and grid[new_row][new_col] in (1, 4, 6)) or (new_col == col + 1 and grid[new_row][new_col] in (1, 3, 5))):
+                    if (new_col == col - 1 and grid[new_row][new_col] in (1, 4, 6)) or (
+                        new_col == col + 1 and grid[new_row][new_col] in (1, 3, 5)
+                    ):
                         if dfs(new_row, new_col):
                             return True
                 elif value == 2:
-                    if ((new_row == row - 1 and grid[new_row][new_col] in (2, 3, 4)) or (new_row == row + 1 and grid[new_row][new_col] in (2, 5, 6))):
+                    if (new_row == row - 1 and grid[new_row][new_col] in (2, 3, 4)) or (
+                        new_row == row + 1 and grid[new_row][new_col] in (2, 5, 6)
+                    ):
                         if dfs(new_row, new_col):
                             return True
                 elif value == 3:
-                    if ((new_col == col - 1 and grid[new_row][new_col] in (1, 4, 6)) or (new_row == row + 1 and grid[new_row][new_col] in (2, 5, 6))):
+                    if (new_col == col - 1 and grid[new_row][new_col] in (1, 4, 6)) or (
+                        new_row == row + 1 and grid[new_row][new_col] in (2, 5, 6)
+                    ):
                         if dfs(new_row, new_col):
                             return True
                 elif value == 4:
-                    if ((new_col == col + 1 and grid[new_row][new_col] in (1, 3, 5)) or (new_row == row + 1 and grid[new_row][new_col] in (2, 5, 6))):
+                    if (new_col == col + 1 and grid[new_row][new_col] in (1, 3, 5)) or (
+                        new_row == row + 1 and grid[new_row][new_col] in (2, 5, 6)
+                    ):
                         if dfs(new_row, new_col):
                             return True
                 elif value == 5:
-                    if ((new_col == col - 1 and grid[new_row][new_col] in (1, 4, 6)) or (new_row == row - 1 and grid[new_row][new_col] in (2, 3, 4))):
+                    if (new_col == col - 1 and grid[new_row][new_col] in (1, 4, 6)) or (
+                        new_row == row - 1 and grid[new_row][new_col] in (2, 3, 4)
+                    ):
                         if dfs(new_row, new_col):
                             return True
                 else:
-                    if ((new_col == col + 1 and grid[new_row][new_col] in (1, 3, 5)) or (new_row == row - 1 and grid[new_row][new_col] in (2, 3, 4))):
+                    if (new_col == col + 1 and grid[new_row][new_col] in (1, 3, 5)) or (
+                        new_row == row - 1 and grid[new_row][new_col] in (2, 3, 4)
+                    ):
                         if dfs(new_row, new_col):
-                            return True                    
+                            return True
             return False
+
         return dfs(0, 0)

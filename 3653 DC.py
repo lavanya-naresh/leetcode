@@ -1,5 +1,7 @@
 from typing import List
 import numpy as np
+
+
 class Solution:
     def xorAfterQueries(self, nums: List[int], queries: List[List[int]]) -> int:
         # Convert nums to an int64 array to prevent overflow during multiplication

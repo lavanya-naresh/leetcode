@@ -4,7 +4,7 @@
 class Solution:
     def gcdValues(self, nums: List[int], queries: List[int]) -> List[int]:
         N = len(nums)
-        INF = 10 ** 20
+        INF = 10**20
         nums.sort()
 
         """
@@ -32,7 +32,7 @@ class Solution:
         # figure out the number of pairs
         for x in sorted(factors.keys(), reverse=True):
             pairs[x] = comb(factors[x], 2)
-        
+
             current = x * 2
             while current <= mx:
                 pairs[x] -= pairs[current]

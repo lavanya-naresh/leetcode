@@ -7,4 +7,5 @@ class Solution:
             if i > j:
                 return 0
             return max(nums[i] - dp(i + 1, j), nums[j] - dp(i, j - 1))
+
         return dp(0, len(nums) - 1) >= 0

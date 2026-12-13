@@ -1,7 +1,7 @@
 # https://leetcode.com/problems/resulting-string-after-adjacent-removals/description
 # 3561. Resulting String After Adjacent Removals
 
-'''
+"""
 GIVEN:
 string s -> lowercase English letters
 
@@ -13,7 +13,8 @@ RETURN:
 The resulting string after no more operations can be performed.
 
 Consider the alphabet to be circular, so the character pairs 'za' and 'az' are considered consecutive.
-'''
+"""
+
 
 class Solution:
     def resultingString(self, s: str) -> str:

@@ -1,7 +1,7 @@
 # 1081. Smallest Subsequence of Distinct Characters
 # https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/description
 
-'''
+"""
 GIVEN:
 string s
 
@@ -11,7 +11,8 @@ Return the lexicographically smallest subsequence of s that contains all the dis
 CONSTRAINTS:
 1 <= s.length <= 1000
 s consists of lowercase English letters.
-'''
+"""
+
 
 class Solution:
     def smallestSubsequence(self, s: str) -> str:
@@ -45,7 +46,7 @@ class Solution:
 
                 if len(rest) != C - k - 1:
                     continue
-                
+
                 ans.append(alpha[i])
                 last = first
                 done.add(alpha[i])

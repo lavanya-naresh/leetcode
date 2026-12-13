@@ -5,7 +5,7 @@ from collections import defaultdict
 import heapq
 from typing import List
 
-'''
+"""
 PROBLEM STATEMENT:
 Given:
 1. integer n representing the number of nodes in a directed weighted graph, numbered from 0 to n - 1.
@@ -49,16 +49,18 @@ APPROACH:
     Keep track of the state of the path.
     Djikstra's algorithm
 
-'''
+"""
+
 
 class Solution:
     def shortestPath(self, N: int, edges: List[List[int]], labels: str, k: int) -> int:
-        INF = 10 ** 20
+        INF = 10**20
         adj_list = defaultdict(list)
         for u, v, w in edges:
             adj_list[u].append((v, w))
 
         best = defaultdict(lambda: INF)
+
         def enqueue(node, distance, cons):
             heapq.heappush(h, (distance, cons, node))
             best[(node, cons)] = distance

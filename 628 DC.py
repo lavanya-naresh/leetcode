@@ -1,6 +1,8 @@
 # 628. Maximum Product of Three Numbers
 # https://leetcode.com/problems/maximum-product-of-three-numbers/description
 from typing import List
+
+
 class Solution:
     def maximumProduct(self, nums: List[int]) -> int:
         nums.sort()

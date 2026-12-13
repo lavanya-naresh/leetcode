@@ -1,6 +1,7 @@
 from typing import List
 import heapq
 
+
 class Solution:
     def largestSubmatrix(self, matrix: List[List[int]]) -> int:
         rows, cols = len(matrix), len(matrix[0])
@@ -13,7 +14,7 @@ class Solution:
                 previous[col] += -previous[col] if matrix[row][col] == 0 else 1
                 if previous[col]:
                     heap.append(previous[col])
-            
+
             heapq.heapify(heap)
             while heap:
                 result = max(result, len(heap) * heap[0])
